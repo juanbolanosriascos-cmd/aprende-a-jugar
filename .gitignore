@@ -1,0 +1,18 @@
+# Configuración privada y credenciales locales
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+.kiro/settings/mcp.json
+
+# Dependencias, compilación y pruebas locales
+node_modules/
+dist/
+coverage/
+*.log
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
