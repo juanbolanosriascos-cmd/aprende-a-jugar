@@ -23,10 +23,10 @@ Acuerdos tomados con el equipo:
 
 Decisiones técnicas aprobadas:
 
-- La pantalla del juego usa la ruta interna `#/parejas` con `HashRouter`, en lugar de `./juegos/parejas/index.html` del README.
+- La pantalla del juego usa la ruta interna `#/parejas`.
 - Los controles miden al menos 44 × 44 px y se separan al menos 8 px.
 - La tecnología es React, TypeScript, Vite y Tailwind CSS.
-- El README, que hoy propone HTML, CSS y JavaScript, se actualiza en la tarea 11.2.
+- El README incluye las instrucciones para jugar sin instalación y para desarrollar con React, TypeScript, Vite y Tailwind CSS.
 
 ## Glossary
 

@@ -1,1 +1,336 @@
-@import "tailwindcss";
+@import "tailwindcss" source("./");
+
+@font-face {
+  font-family: Fredoka;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("@fontsource-variable/fredoka/files/fredoka-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: Nunito;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2") format("woff2");
+}
+
+:root {
+  --tinta: #173559;
+  --verde: #007d73;
+  --papel: #fff;
+  --sombra: #b9d9de;
+  --foco: #4830a0;
+  --rosa: #cf2653;
+  --borde: #a91643;
+  color: var(--tinta);
+  background: #e3f8ff;
+  font: 700 100%/1.4 Nunito, system-ui, sans-serif;
+}
+body { margin: 0 }
+#root {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse 60% 66% at 49% 49%, #fffdef9e, transparent),
+    linear-gradient(#c4edff 0%, #e0f8ff 52%, #faffde);
+}
+#root::before, #root::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+#root::before {
+  background:
+    url("./nube.svg") left -5vw top 23% / 17vw auto no-repeat,
+    url("./nube.svg") right 37% top 10% / 10vw auto no-repeat,
+    url("./nube.svg") right -6vw top 32% / 18vw auto no-repeat,
+    url("./nube.svg") left 5vw bottom 28% / 9vw auto no-repeat;
+  opacity: .85;
+}
+#root::after {
+  top: auto;
+  height: min(27vh, 19vw);
+  background: url("./pradera.svg") center bottom / 100% 100% no-repeat;
+}
+h1, h2, .marca, .boton, .nombre {
+  font-family: Fredoka, "Trebuchet MS", sans-serif;
+  line-height: 1.08;
+  font-weight: 600;
+}
+h1 { outline: none; font-weight: 650; letter-spacing: -.018em; text-wrap: balance; overflow-wrap: anywhere }
+h1 span, .marca strong { color: var(--verde); font-weight: inherit }
+button {
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform .16s, box-shadow .16s, background-color .16s;
+  overflow-wrap: anywhere;
+}
+button:focus-visible { outline: 4px solid var(--foco); outline-offset: 5px }
+button:disabled { cursor: default; opacity: .65 }
+.icono { width: 1.16em; height: 1.16em; flex: none }
+.boton {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 100%;
+  gap: .55em;
+  border-radius: 2.2rem;
+  border: 2px solid var(--papel);
+  padding: .78rem 1.45rem;
+  font-size: 1.25rem;
+  color: var(--tinta);
+  background: var(--papel);
+  box-shadow: 0 4px 0 var(--sombra), 0 8px 16px #28688410;
+}
+@media (hover: hover) {
+  .boton:enabled:hover, .tarjeta:hover { transform: translateY(-3px) }
+}
+.boton:enabled:active, .tarjeta:active { transform: translateY(3px) scale(.98) }
+.boton.principal {
+  color: white;
+  background: var(--rosa);
+  box-shadow: 0 6px 0 var(--borde), 0 10px 16px #b72b4725, inset 0 3px 0 #ffffff30;
+  border-color: var(--rosa);
+}
+.cabecera {
+  width: min(90%, 84rem);
+  margin-inline: auto;
+  padding: clamp(1rem, 4vh, 2.5rem) 0 .75rem;
+}
+.marca { gap: .36em; font-size: clamp(1.4rem, 2.2vw, 2rem); line-height: 1.02 }
+.marca img { width: 1.64em; min-width: 36px }
+.ajustes { font-size: 1.13rem; padding: .76rem 1.25rem; border-radius: 2rem }
+.ajustes .icono { width: 1.28em; height: 1.28em }
+
+/* La demostración se comparte entre el ejemplo inicial y cada repetición. */
+.portada {
+  display: grid;
+  width: min(79%, 73rem);
+  margin: auto;
+  padding-block: 3vh max(9vh, 2.5rem);
+  grid-template-columns: 46% 54%;
+  grid-template-rows: auto auto;
+  align-items: center;
+}
+.presentacion { align-self: end }
+.presentacion h1 {
+  font-size: clamp(3.6rem, min(7.5vw, 12vh), 7rem);
+  line-height: .98;
+  font-weight: 660;
+}
+.presentacion h1 span { position: relative; display: table; margin-top: .04em }
+.presentacion h1 svg { position: absolute; width: 97%; bottom: -.21em; left: 1%; transform: rotate(-2deg) }
+.presentacion p {
+  font-size: clamp(1.3rem, 2.05vw, 1.8rem);
+  line-height: 1.34;
+  max-width: 16.7em;
+  margin: 1.65em 0 1.14em;
+  text-wrap: balance;
+}
+.boton.jugar {
+  align-self: start;
+  justify-self: start;
+  width: min(100%, 9.1em);
+  padding: .58em 1.2em .63em;
+  font-size: clamp(1.75rem, 2.65vw, 2.35rem);
+  border-radius: 1em;
+  box-shadow: 0 8px 0 var(--borde), 0 14px 19px #b72b4725, inset 0 4px 0 #ffffff30;
+}
+.jugar .icono { width: .99em; height: .99em }
+.demostracion {
+  grid-area: 1/2/3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .7rem;
+}
+.ejemplo { width: 100%; max-height: 55vh; overflow: visible }
+.repetir { font: 850 1.1rem/1.2 Nunito, sans-serif; padding: .78rem 1.36rem }
+.repetir .icono { color: var(--verde); stroke-width: 3 }
+.muestra { transform-origin: 0 0; animation: mostrar .64s .1s both ease-out }
+.derecha { animation-delay: .86s }
+.acierto { animation: confirmar .55s 1.52s cubic-bezier(.34,1.55,.6,1) both }
+@keyframes mostrar {
+  0% { transform: scale(.96); opacity: .8 }
+  55% { transform: scale(1.08) translateY(-9px) }
+  100% { transform: scale(1); opacity: 1 }
+}
+@keyframes confirmar {
+  from { transform: scale(0) }
+  to { transform: scale(1) }
+}
+
+/* Partida */
+.juego {
+  width: min(92%, 46rem);
+  text-align: center;
+  margin: auto;
+  padding: 1.2rem 0 clamp(2rem, 6vh, 5rem);
+}
+.juego h1 { font-size: clamp(2.2rem, 4.3vw, 3.55rem) }
+.consigna { margin-top: .5rem; font-size: clamp(1.08rem, 1.7vw, 1.4rem); text-wrap: balance }
+.tablero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.1rem, 2.8vh, 1.5rem);
+  margin: clamp(1.2rem, 3vh, 2rem) auto clamp(1.85rem, 4vh, 2.6rem);
+}
+.tarjeta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.5rem, 1.1vw, 1rem);
+  background: var(--papel);
+  min-height: clamp(8.5rem, 18vh, 11.5rem);
+  padding: .85rem;
+  border: 4px solid var(--papel);
+  border-radius: 1.85rem;
+  box-shadow: 0 6px var(--sombra), 0 10px 14px #184b7120;
+}
+.tarjeta .forma { width: clamp(4.35rem, 11.4vh, 7.5rem); max-width: 43%; flex-shrink: 0 }
+.nombre { font-size: 1.72rem }
+.detalle, .etiqueta { display: flex; align-items: center; justify-content: center }
+.detalle { flex-direction: column; gap: .32rem; max-width: 100%; min-width: 0 }
+.etiqueta { gap: .22em; font-size: 1rem; line-height: 1.1; font-weight: 850; max-width: 100% }
+.tarjeta[aria-pressed="true"] { background: #eef5ff; border-color: #2754be; box-shadow: 0 6px #163d95 }
+.tarjeta[data-resuelta="true"] { background: #e2fff1; color: #08614f; border-color: #0b9471; box-shadow: 0 6px #087054 }
+.tarjeta[data-pista="true"]::after {
+  content: "";
+  border: 3px dashed #a25a00;
+  border-radius: 1.32rem;
+  position: absolute;
+  inset: 5px;
+}
+.tarjeta[data-pista="true"] { position: relative; background: #fff7cd }
+.acciones { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem }
+.boton.pista { background: #ffd452; border-color: #ffd452; box-shadow: 0 4px #eba830 }
+.mensaje {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .5em;
+  margin-top: 1.6rem;
+  padding: .7rem 1.3rem;
+  border-radius: 1.4rem;
+  background: #ffffffeb;
+  font-weight: 850;
+  font-size: 1.18rem;
+  text-wrap: balance;
+}
+.juego[data-completa="true"] .mensaje { color: white; background: #00765f }
+.juego[data-completa="true"] .forma { animation: festejar .6s ease-out }
+@keyframes festejar { 45% { transform: translateY(-5px) rotate(10deg) } }
+
+/* Ajustes en memoria */
+dialog {
+  margin: auto;
+  width: min(92%, 25rem);
+  border-radius: 1.8rem;
+  color: inherit;
+  background: var(--papel);
+  box-shadow: 0 12px 0 #12354519;
+}
+dialog::backdrop { background: #12324b80 }
+.panel { padding: 1.6rem 1.6rem 2rem }
+.panel h2 { font-size: 2rem }
+.cerrar { display: grid; place-items: center; background: #e3f5fa; font-size: 1.25rem; border-radius: 50% }
+.opcion {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .7rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-align: left;
+  padding: .7rem 0;
+  margin: .5rem 0;
+}
+.interruptor {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  width: 54px;
+  height: 32px;
+  border-radius: 20px;
+  background: #607491;
+  flex-shrink: 0;
+}
+.interruptor::before { content: ''; background: white; width: 24px; height: 24px; border-radius: 50% }
+[aria-checked=true] .interruptor { background: var(--verde); flex-direction: row-reverse }
+.interruptor .icono { color: white }
+.texto { font-size: 120% }
+.contraste { --tinta: #061b31; --verde: #00453b; --rosa: #951338; --borde: #600d22; --foco: #5111b1 }
+.contraste #root { background: #fffef3 }
+.contraste #root::before, .contraste #root::after { display: none }
+.contraste button:not(.principal) { border: 3px solid currentColor }
+.contraste .tarjeta[aria-pressed=true] { border-color: #143bbb; background: #d2ecff }
+.contraste .opcion { padding-inline: .45rem; border-radius: .65rem }
+
+@media (max-width: 960px) {
+  .portada { width: 88% }
+  .presentacion h1 { font-size: clamp(3rem, 8.2vw, 5rem) }
+  .presentacion p { max-width: 14em }
+}
+@media (max-width: 740px) {
+  .cabecera { padding-top: 1rem; width: 91% }
+  .marca { font-size: 1.33rem }
+  .ajustes { padding: .62rem }
+  .ajustes span { display: none }
+  #root::after { height: min(19vh, 29vw); background-size: max(100%, 37rem) 100% }
+  #root::before { background-size: 24vw auto, 0, 24vw auto, 15vw auto }
+  .portada {
+    width: 94%;
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+    padding: 1rem 0 max(2rem, 6vh);
+    row-gap: 1.15rem;
+  }
+  .presentacion h1 { font-size: clamp(2.4rem, min(11.8vw, 6.7vh), 4rem); line-height: .96 }
+  .presentacion h1 span { margin: .04em auto 0 }
+  .presentacion p { font-size: 1.17rem; margin: 1.2em auto 0; max-width: 18em }
+  .demostracion { display: contents }
+  .ejemplo { grid-row: 2; margin: auto; width: min(86%, 23rem); max-height: 35vh }
+  .boton.jugar { grid-row: 3; justify-self: center; font-size: 1.7rem; padding-block: .56em }
+  .repetir { justify-self: center; font-size: 1rem; padding: .6em 1em; margin-top: .35rem }
+  .juego { padding-top: .6rem }
+  .tablero { gap: 1.15rem .85rem; margin: 1.2rem 0 1.65rem }
+  .tarjeta { flex-direction: column; gap: .25rem; padding: .6rem .3rem; border-radius: 1.3rem; min-height: 10.25rem }
+  .tarjeta .forma { width: min(4.45rem, 20vw); max-width: 90% }
+  .tarjeta[data-pista=true]::after { border-radius: .8rem; inset: 2px }
+  .nombre { font-size: 1.28rem }
+  .etiqueta { font-size: .9rem; padding-inline: .15rem }
+  .detalle { gap: .18rem }
+  .acciones .boton { font-size: 1.03rem; gap: .4em; padding: .66rem .94rem }
+  .acciones { gap: .9rem .7rem }
+  .mensaje { font-size: 1.04rem; margin-top: 1.15rem }
+}
+@media (max-width: 740px) and (max-height: 740px) {
+  .cabecera { padding-block: .55rem }
+  .juego { padding-block: .25rem 1rem; margin-block: 0 auto }
+  .juego h1 { font-size: 1.82rem }
+  .consigna { font-size: 1rem; margin-top: .2rem }
+  .tarjeta { min-height: 8.9rem }
+  .tarjeta .forma { width: 3.25rem }
+  .tablero { margin-block: .8rem 1.2rem; row-gap: .85rem }
+  .acciones .boton { font-size: 1rem; padding-inline: .7rem }
+  .mensaje { margin-top: .85rem; padding: .55rem .9rem }
+}
+@media (max-width: 420px) {
+  .marca { min-width: 0; overflow-wrap: anywhere }
+  .ajustes { flex: none }
+  .panel { padding: 1rem 1rem 1.5rem }
+  .opcion { font-size: 1rem }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}
+.quieto * { animation: none !important; transition: none !important }
