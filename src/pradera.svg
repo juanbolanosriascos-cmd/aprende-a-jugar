@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 255" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="fondo" x2="0" y2="1">
+      <stop stop-color="#a8e6c1"/><stop offset="1" stop-color="#82dbb0"/>
+    </linearGradient>
+    <linearGradient id="campo" x2="0" y2="1">
+      <stop stop-color="#d6f29c"/><stop offset="1" stop-color="#b1e580"/>
+    </linearGradient>
+    <linearGradient id="cerca" x2=".2" y2="1">
+      <stop stop-color="#92dc8d"/><stop offset="1" stop-color="#73ca8d"/>
+    </linearGradient>
+    <g id="hoja" fill="#55bd8b">
+      <path d="M5 92Q-29 19-7 23Q4 25 9 50Q11-4 30 0Q52 6 24 55Q60 17 63 38Q68 56 5 92"/>
+      <path d="M8 84Q15 54 26 23" fill="none" stroke="#3bac82" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g id="flor">
+      <path d="M0 4Q-6 30 1 60" stroke="#4eb280" fill="none" stroke-width="5"/>
+      <path fill="#49b577" d="M1 52Q-8 29-23 35Q-24 49 1 52M-2 36Q9 16 22 19Q21 34-2 36"/>
+      <g fill="currentColor">
+        <ellipse cy="-13" rx="9" ry="12"/>
+        <ellipse cy="-13" rx="9" ry="12" transform="rotate(72)"/>
+        <ellipse cy="-13" rx="9" ry="12" transform="rotate(144)"/>
+        <ellipse cy="-13" rx="9" ry="12" transform="rotate(-144)"/>
+        <ellipse cy="-13" rx="9" ry="12" transform="rotate(-72)"/>
+      </g>
+      <circle r="9" fill="#ffb527"/>
+      <circle cy="-2" r="8" fill="#ffd44c"/>
+    </g>
+    <path id="hierba" d="M-14-8Q-4-4 0 4Q0-12 14-16M-22 0-17 4" fill="none" stroke="#60c886" stroke-width="5" stroke-linecap="round" />
+  </defs>
+  <path d="M0 5Q94-23 216 83Q320 148 476 128Q750 87 944 153Q1076 163 1232 86Q1409-4 1500 34V255H0Z" fill="#c6eed4"/>
+  <path d="M0 45Q174 20 400 139T923 168Q1106 103 1263 96T1500 62V255H0" fill="url(#fondo)"/>
+  <path d="M0 118C298 42 499 177 731 172S1168 52 1500 137V255H0Z" fill="url(#campo)"/>
+  <path d="M0 98Q295 96 599 221Q249 141 0 131Z" fill="#dff7ad"/>
+  <path d="M0 109C340 95 562 259 1075 195Q1283 179 1500 91V255H0" fill="url(#cerca)"/>
+  <path d="M0 192Q86 181 189 228Q383 201 573 255H0ZM1500 196Q1328 187 1185 252H1500" fill="#62c587"/>
+  <use href="#hoja" transform="translate(2 78) rotate(-18) scale(1.8)"/>
+  <use href="#hoja" transform="translate(38 119) rotate(23) scale(1.28)"/>
+  <use href="#hoja" transform="translate(1465 55) rotate(6) scale(-1.99 1.99)"/>
+  <use href="#hoja" transform="translate(1504 108) rotate(-20) scale(-1.8 1.8)"/>
+  <use href="#hoja" transform="translate(1370 153) rotate(-16) scale(-1.12 1.12)"/>
+  <use href="#flor" transform="translate(135 157) rotate(-10) scale(1.19)" color="#fffff3"/>
+  <use href="#flor" transform="translate(194 187) rotate(12) scale(.82)" color="#ff86a1"/>
+  <use href="#flor" transform="translate(1320 163) rotate(16) scale(1.19)" color="#fffffa"/>
+  <use href="#flor" transform="translate(1400 186) rotate(-8) scale(.94)" color="#ff8996"/>
+  <use href="#flor" transform="translate(1246 200) rotate(-11) scale(.62)" color="#fffdef"/>
+  <use href="#hierba" transform="translate(410 154) scale(.7)"/>
+  <use href="#hierba" transform="translate(240 124) scale(.65)"/>
+  <use href="#hierba" transform="translate(1100 170) scale(.79)"/>
+  <use href="#hierba" transform="translate(1191 148) scale(.53)"/>
+  <use href="#hierba" transform="translate(880 188) scale(.52)"/>
+  <g fill="#fffaad">
+    <ellipse cx="292" cy="193" rx="8" ry="4"/><ellipse cx="275" cy="183" rx="6" ry="4"/>
+    <ellipse cx="339" cy="209" rx="6" ry="4"/><ellipse cx="472" cy="233" rx="6" ry="4"/>
+    <ellipse cx="1144" cy="226" rx="7" ry="4"/><ellipse cx="1124" cy="233" rx="6" ry="4"/>
+    <ellipse cx="1220" cy="223" rx="5" ry="3"/>
+  </g>
+</svg>

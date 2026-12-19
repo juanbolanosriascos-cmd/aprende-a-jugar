@@ -16,13 +16,13 @@ Este diseño cubre la primera versión jugable de Aprende a Jugar: una **Portada
 | Reintento | La selección se limpia al instante, sin temporizadores | Evita presión de tiempo y estados intermedios que confundan al lector de pantalla. |
 | Mensajes | La lógica produce un tipo de mensaje con datos. La interfaz lo convierte en texto | Separa la regla del idioma y permite probar la regla sin comparar frases. |
 | Estilos | Tailwind con variantes `motion-reduce:` y `focus-visible:` y una paleta propia con contraste comprobado | Cubre movimiento reducido, foco y contraste desde un solo lugar. |
-| Tipografía | Fuentes del sistema, sin servicios externos | Cumple el Requisito 15.3 (sin solicitudes a terceros). |
+| Tipografía | Fredoka y Nunito incluidas en el paquete, con fuentes del sistema de respaldo | Cumple el requisito 15.3 sin solicitudes a terceros. |
 | Almacenamiento | Ninguno | Cumple el Requisito 15.2. |
 | Despliegue en AWS | Amazon S3 privado + CloudFront con Origin Access Control y una política de cabeceras de seguridad | Sitio estático, sin servidor. La infraestructura como código se tratará en una spec posterior. |
 
 ### Decisiones aprobadas
 
-- Ruta interna `#/parejas` con `HashRouter`, en lugar de `./juegos/parejas/index.html` del README.
+- Ruta interna `#/parejas` con `HashRouter`.
 - Área mínima de 44 × 44 px y separación mínima de 8 px.
 - React, TypeScript, Vite y Tailwind CSS.
 - El README se actualiza en la tarea 11.2.
@@ -193,13 +193,13 @@ Definido arriba. Invariantes del modelo:
 
 ### Nombre accesible de una tarjeta
 
-`nombreAccesible(estado, id)` devuelve `"<Figura>, <posición> tarjeta"` y añade un sufijo según el estado:
+`nombreAccesible(estado, id)` conserva el texto visible de la figura y del estado en orden, añade «pista» cuando corresponde y termina con la posición.
 
 | Estado de la tarjeta | Ejemplo |
 | --- | --- |
 | Sin elegir | «Círculo, primera tarjeta» |
-| Seleccionada | «Círculo, primera tarjeta, seleccionada» |
-| Pareja resuelta | «Círculo, primera tarjeta, pareja encontrada» |
+| Seleccionada | «Círculo, seleccionada, primera tarjeta» |
+| Pareja resuelta | «Círculo, pareja encontrada, primera tarjeta» |
 
 Las posiciones son «primera», «segunda», «tercera» y «cuarta».
 
@@ -291,7 +291,7 @@ Se combinan pruebas basadas en propiedades para la lógica con pruebas de ejempl
 
 ### Property 2: Un intento fallido limpia la selección y conserva las parejas
 
-*Para cualquier* estado alcanzable con una tarjeta no resuelta ya seleccionada, y *para cualquier* otra tarjeta con una figura distinta, seleccionarla debe dejar `seleccion` vacía, mantener `resueltas` igual y producir el mensaje `noCoinciden`.
+*Para cualquier* estado alcanzable con una tarjeta no resuelta ya seleccionada, y *para cualquier* otra tarjeta sin resolver con una figura distinta, seleccionarla debe dejar `seleccion` vacía, mantener `resueltas` igual y producir el mensaje `noCoinciden`.
 
 **Validates: Requirements 5.1, 5.2, 5.3**
 
